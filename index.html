@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Quiz App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Flashcard Quiz App</h1>
+            <div class="header-controls">
+                <button id="add-card-btn" class="btn btn-primary">+ Add New Card</button>
+                <div class="card-counter">
+                    <span id="current-card">1</span> / <span id="total-cards">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-content">
+                    <h2>No flashcards yet!</h2>
+                    <p>Create your first flashcard to start studying</p>
+                    <button id="create-first-card" class="btn btn-primary">Create First Card</button>
+                </div>
+            </div>
+
+            <!-- Flashcard Container -->
+            <div id="flashcard-container" class="flashcard-container" style="display: none;">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-content">
+                        <div class="card-actions">
+                            <button id="edit-card-btn" class="btn-icon" title="Edit Card">✏️</button>
+                            <button id="delete-card-btn" class="btn-icon" title="Delete Card">🗑️</button>
+                        </div>
+                        <div class="flashcard-text">
+                            <div id="card-question" class="question">
+                                <!-- Question content will be inserted here -->
+                            </div>
+                            <div id="card-answer" class="answer" style="display: none;">
+                                <!-- Answer content will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-controls">
+                    <button id="prev-btn" class="btn btn-secondary">← Previous</button>
+                    <button id="show-answer-btn" class="btn btn-primary">Show Answer</button>
+                    <button id="next-btn" class="btn btn-secondary">Next →</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Add/Edit Card Modal -->
+        <div id="card-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Add New Flashcard</h3>
+                    <button id="close-modal" class="btn-close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="question-input">Question:</label>
+                        <textarea id="question-input" placeholder="Enter your question here..." rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="answer-input">Answer:</label>
+                        <textarea id="answer-input" placeholder="Enter your answer here..." rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="cancel-btn" class="btn btn-secondary">Cancel</button>
+                    <button id="save-btn" class="btn btn-primary">Save Card</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="delete-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Confirm Delete</h3>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this flashcard? This action cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="cancel-delete-btn" class="btn btn-secondary">Cancel</button>
+                    <button id="confirm-delete-btn" class="btn btn-danger">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
